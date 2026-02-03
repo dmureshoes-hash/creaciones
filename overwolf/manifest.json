@@ -1,0 +1,22 @@
+{
+  "manifest_version": "1.0.0",
+  "type": "overlay",
+  "game_targeting": {
+    "type": "all"
+  },
+  "meta": {
+    "name": "Viora League (Prototype)",
+    "author": "Viora League",
+    "description": "Overlay prototipo para recomendaciones dinámicas."
+  },
+  "start_window": "index.html",
+  "windows": {
+    "index": {
+      "file": "index.html",
+      "transparent": true,
+      "overlay": true,
+      "width": 980,
+      "height": 720
+    }
+  }
+}
