@@ -1,0 +1,68 @@
+{
+  "version": "14.2",
+  "champions": {
+    "Kai'Sa": {
+      "role": "ADC",
+      "runes": {
+        "primary": "Precisión",
+        "secondary": "Inspiración",
+        "keystone": "Compás letal",
+        "notes": "Aumenta el DPS en peleas largas y facilita la fase de líneas."
+      },
+      "builds": {
+        "armor": [
+          "Recuerdos de Lord Dominik",
+          "Filo infinito",
+          "Sanguinaria"
+        ],
+        "burst": [
+          "Sanguinaria",
+          "Ángel guardián",
+          "Cañón de fuego rápido"
+        ],
+        "poke": [
+          "Bailarín espectral",
+          "Cañón de fuego rápido",
+          "Filo infinito"
+        ]
+      },
+      "itemReasons": {
+        "Recuerdos de Lord Dominik": "Penetración de armadura para tanques; prioriza daño sostenido.",
+        "Filo infinito": "Gran pico de crítico para cerrar peleas.",
+        "Sanguinaria": "Sustain defensivo para aguantar burst y poke.",
+        "Ángel guardián": "Seguridad para reposicionarte en mid/late.",
+        "Cañón de fuego rápido": "Alcance extra para intercambios seguros.",
+        "Bailarín espectral": "Escudo y movilidad en peleas extendidas."
+      },
+      "threatReasons": {
+        "armor": "El rival está acumulando armadura, necesitamos penetración.",
+        "burst": "Hay burst alto; priorizamos sustain y supervivencia.",
+        "poke": "El poke constante exige rango y protección."
+      },
+      "matchups": [
+        {
+          "champion": "Jhin",
+          "detail": "Buen rango y control de oleadas."
+        },
+        {
+          "champion": "Ziggs",
+          "detail": "Poke fuerte y limpieza segura."
+        },
+        {
+          "champion": "Ezreal",
+          "detail": "Movilidad y daño a distancia."
+        }
+      ],
+      "enemyTips": {
+        "Caitlyn": {
+          "summary": "Rango largo y presión temprana.",
+          "play": [
+            "Evita farmear bajo rango de autoataques; espera la oleada.",
+            "Guarda tu E para esquivar la Q lineal.",
+            "Compra sustain temprano si te domina la línea."
+          ]
+        }
+      ]
+    }
+  }
+}

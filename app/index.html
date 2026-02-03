@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Viora League</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="overlay">
+      <header class="overlay__header">
+        <div class="brand">
+          <img
+            class="brand__logo"
+            src="assets/viora-logo.svg"
+            alt="Logo Viora League"
+          />
+          <div>
+            <h1>Viora League</h1>
+            <p>Overlay inteligente para dominar cada partida.</p>
+          </div>
+        </div>
+        <div class="status">
+          <span class="status__dot"></span>
+          IA activa
+        </div>
+      </header>
+
+      <section class="panel">
+        <h2>Fuente de datos</h2>
+        <div class="source">
+          <div>
+            <p class="source__title">OP.GG (simulado)</p>
+            <p class="hint">
+              El prototipo usa un dataset local con la forma de OP.GG para
+              demostrar la IA. La integración real requiere un backend.
+            </p>
+            <p class="source__meta">
+              Última actualización: <span id="last-update">-</span>
+            </p>
+            <div class="backend">
+              <label class="backend__toggle">
+                <input id="backend-toggle" type="checkbox" />
+                Usar backend local
+              </label>
+              <label class="backend__toggle">
+                <input id="live-toggle" type="checkbox" />
+                Usar datos en vivo (Live Client API)
+              </label>
+              <label class="backend__toggle">
+                <input id="auto-refresh-toggle" type="checkbox" />
+                Auto refrescar (cada 10s)
+              </label>
+              <input
+                id="backend-url"
+                type="text"
+                value="http://localhost:3001"
+                aria-label="URL del backend"
+              />
+            </div>
+          </div>
+          <button id="refresh">Actualizar datos</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Configurar partida</h2>
+        <form class="form" id="setup-form">
+          <label>
+            Tu campeón
+            <input id="champion-input" type="text" value="Kai'Sa" />
+          </label>
+          <label>
+            Rol
+            <select id="role-input">
+              <option value="ADC" selected>ADC</option>
+              <option value="SUP">SUP</option>
+              <option value="MID">MID</option>
+              <option value="TOP">TOP</option>
+              <option value="JUNGLE">JUNGLE</option>
+            </select>
+          </label>
+          <label>
+            Rival directo
+            <input id="enemy-input" type="text" value="Caitlyn" />
+          </label>
+          <label>
+            Tipo de amenaza rival
+            <select id="threat-input">
+              <option value="armor">Armadura alta</option>
+              <option value="burst">Burst alto</option>
+              <option value="poke">Poke constante</option>
+            </select>
+          </label>
+          <label>
+            Oro disponible
+            <input id="gold-input" type="number" value="1450" min="0" />
+          </label>
+          <button type="submit">Recalcular con IA</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Estado actual</h2>
+        <div class="grid">
+          <div>
+            <h3>Campeón</h3>
+            <p id="champion">Kai'Sa (ADC)</p>
+          </div>
+          <div>
+            <h3>Rival directo</h3>
+            <p id="enemy">Caitlyn</p>
+          </div>
+          <div>
+            <h3>Minuto</h3>
+            <p id="minute">12:40</p>
+          </div>
+          <div>
+            <h3>Oro disponible</h3>
+            <p id="gold">1450</p>
+          </div>
+          <div>
+            <h3>Amenaza rival</h3>
+            <p id="threat">Armadura alta</p>
+          </div>
+          <div>
+            <h3>Estado Live</h3>
+            <p id="live-status">Sin conexión</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Ítems bloqueados</h2>
+        <div class="chips" id="locked-items"></div>
+        <p class="hint">Estos ítems ya comprados no se modifican.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Siguientes ítems recomendados</h2>
+        <ol class="list" id="next-items"></ol>
+        <div class="reason" id="reason"></div>
+        <div class="change-reason" id="change-reason"></div>
+        <div class="confidence">
+          Confianza IA: <span id="confidence">82%</span>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Runas recomendadas</h2>
+        <div class="runes" id="runes"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Cómo jugar vs el rival directo</h2>
+        <div class="enemy-advice" id="enemy-advice"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Emparejamiento sugerido (pre‑partida)</h2>
+        <div class="matchups" id="matchups"></div>
+      </section>
+
+      <footer class="overlay__footer">
+        <button id="simulate">Simular cambio de partida</button>
+        <button class="ghost" id="reset">Reiniciar estado</button>
+      </footer>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
